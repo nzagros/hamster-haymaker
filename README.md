@@ -1,2 +1,89 @@
-# hamster-haymaker
-A 3D hamster boxing game in Three.js, built with Claude Sonnet 5.6 on Low and Medium effort
+![Hamster Haymaker](docs/banner.jpg)
+
+# 🐹🥊 Hamster Haymaker
+
+A small 3D boxing game in the browser. You are **Goldie**, a chubby hamster. **Bruno** is waiting in the ring.
+
+## ▶️ [Play it now](https://nzagros.github.io/hamster-haymaker/)
+
+Desktop browser with keyboard and mouse. Turn your sound on. Have fun! 🧀
+
+## Why this exists
+
+I wanted to find out if **Claude Sonnet 5.6** on **Low** and **Medium** effort can build a 3D game. It can. This repo is the result.
+
+| Question | Answer |
+|---|---|
+| Time spent | about 3 to 4 hours |
+| Claude tokens | about 26 million in total (about 24 million were cache reads, about 360k were output) |
+| 3D files used | none, every model is built in code with Three.js |
+
+## Who did what
+
+- 🐹 **Hamster model, rigging and animations:** Sonnet 5.6 **Low**
+- 🏟️ **Gym, ring, game logic and everything around it:** mostly Sonnet 5.6 **Medium**
+- 🎨 **Concept art, posters, cover and the detailed prompt:** Nano Banana 3
+- 🎵 **Music:** Treblo AI
+- 🗣️ **Voices:** Microsoft neural voices through [edge-tts](https://github.com/rany2/edge-tts), pitched and filtered with ffmpeg (Christopher is the announcer, Ana is Goldie, Eric is Bruno). See [make_voices.py](voices/make_voices.py).
+
+## My workflow
+
+**1. Generate the character**
+
+<img src="docs/character.jpg" width="420" alt="Goldie concept art">
+
+**2. Make a perspective sheet**
+
+![Perspective sheet](docs/perspective-sheet.jpg)
+
+**3. Make a material sheet**
+
+![Material sheet](docs/material-sheet.jpg)
+
+**4. Let Nano Banana 3 write a very detailed prompt as a Markdown file:** [docs/model-prompt.md](docs/model-prompt.md)
+
+**5. Hand all of it to Sonnet 5.6 Low.** It built the hamster.
+
+**6. Posters for the gym walls**
+
+![Posters](docs/posters.jpg)
+
+## 💡 What I learned
+
+- **Write detailed prompts.** With Low or Medium effort this matters most. Give measurements, colors, materials and reference images.
+- Sonnet 5.6 is good at **fantasy characters** like this hamster.
+- For **realistic human characters** I would not recommend it.
+
+## How the game works
+
+**🏋️ Train in the gym.** Hit the punching bag. In TRAIN mode the bag fights back and calls out *Hit, Block, Duck, Dodge*. React in time to earn stars for Power, Stamina, Guard and Reflex. These stars make you stronger against Bruno.
+
+**🥊 Fight Bruno.** Three rounds of 60 seconds. Mix your punches to build combos. Block, duck and dodge, then counter. Heavy hits can stun. If you get knocked down, mash **J K L U** to get up.
+
+**🧀 Collect cheese.** Every win adds one to your cheese counter. Bruno also levels up after you beat him, up to level 5. Progress is saved in your browser.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| W A S D or arrows | move (in a fight: D forward, A back) |
+| Shift | run |
+| J or left click | left jab |
+| K or right click | right jab |
+| L | hook |
+| U | uppercut |
+| Space | block |
+| C | duck |
+| Q / E | dodge |
+| Enter / Esc | start fight / leave |
+| ♪ button | music on or off |
+
+## Run it on your computer
+
+Download the repo and double click `index.html`. You need an internet connection because Three.js loads from a CDN.
+
+## License and credits
+
+- Code: [MIT](LICENSE). Fork it, change it, build your own hamster.
+- Images, music and voices are AI generated. The terms of the tools named above apply to them.
+- [Three.js](https://threejs.org) (MIT) and the Oswald font ([OFL](ui/OFL.txt)).
