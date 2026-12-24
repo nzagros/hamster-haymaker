@@ -8,6 +8,8 @@ A small 3D boxing game in the browser. You are **Goldie**, a chubby hamster. **B
 
 Desktop browser with keyboard and mouse. Turn your sound on. Have fun! 🧀
 
+![The gym](docs/screenshot.jpg)
+
 ## Why this exists
 
 I wanted to find out if **Claude Sonnet 5.6** on **Low** and **Medium** effort can build a 3D game. It can. This repo is the result.
