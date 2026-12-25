@@ -9,10 +9,13 @@
 <meta name="application-name" content="Hamster Haymaker">
 <meta name="apple-mobile-web-app-title" content="Haymaker">
 <meta name="theme-color" content="#22304a">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(location.protocol!=='file:')document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="icons/manifest.webmanifest">')</script>
 <link rel="stylesheet" href="ui/assets.css">
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:system-ui,Segoe UI,sans-serif}
+  html,body{margin:0;height:100%;overflow:hidden;background:#22304a;font-family:system-ui,Segoe UI,sans-serif}
   canvas{display:block}
   :root{--ink:#1f2d42;--red:#b23a2e;--blue:#2f5378;--cream:#f4e8cc;--gold:#c99a45}
   body,button,dialog{font-family:Oswald,'Arial Narrow',sans-serif}
@@ -102,7 +105,10 @@
   /* Handy: eigenes Layout, Zustand (Gym, Kampf, Training) steuert die sichtbaren Tasten */
   canvas{touch-action:none}
   #pad,#turn{display:none}
-  body.touch{--t:env(safe-area-inset-top);--bo:max(8px,env(safe-area-inset-bottom));--l:max(10px,env(safe-area-inset-left));--r:max(10px,env(safe-area-inset-right));--b:clamp(42px,13vmin,58px);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
+  body.touch{--t:env(safe-area-inset-top);--bo:max(8px,env(safe-area-inset-bottom));--l:max(10px,env(safe-area-inset-left));--r:max(10px,env(safe-area-inset-right));--b:clamp(42px,13vmin,58px);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;touch-action:none;overscroll-behavior:none}
+  html:has(body.touch){overscroll-behavior:none;touch-action:none}
+  body.touch dialog{touch-action:pan-y}
+  body.touch button{touch-action:none}
   body.touch #pad{display:block}
   #pad{position:fixed;inset:0;z-index:3;pointer-events:none;font-family:Oswald,sans-serif;font-weight:700}
   #pad button{pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;width:var(--b);height:var(--b);padding:0;border-radius:50%;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font:inherit;font-size:calc(var(--b)*.24);line-height:1.05;box-shadow:inset 0 0 0 2px var(--gold),0 3px 8px #0007;opacity:.9}
@@ -1368,6 +1374,8 @@ if(touch){
   document.body.classList.add('touch');
   document.querySelector('#getup').firstChild.textContent='TAP THE PUNCH BUTTONS TO GET UP';
   addEventListener('touchend',()=>sfx.unlock());
+  for(const g of ['gesturestart','gesturechange','dblclick'])document.addEventListener(g,e=>e.preventDefault(),{passive:false});
+  document.addEventListener('touchmove',e=>{if(e.touches.length>1||!e.target.closest('dialog'))e.preventDefault();},{passive:false});
   for(const b of document.querySelectorAll('#pad button')){
     const send=type=>{b.classList.toggle('hit',type==='keydown'); dispatchEvent(new KeyboardEvent(type,{code:b.dataset.code}));};
     b.addEventListener('pointerdown',e=>{e.preventDefault(); send('keydown');});
