@@ -1308,7 +1308,7 @@ const fx=(()=>{
 const sfx=(()=>{
   let ac=null, out, noiseBuf, musicOff=false; const voices={}; 
   // Musik: im Gym ruhig im Hintergrund, im Kampf der Kampftrack
-  const SONGS={gym:.12,fight:.17}, tracks={}; for(const k in SONGS){tracks[k]=new Audio('songs/'+k+'.ogg'); tracks[k].loop=true; tracks[k].preload='auto';}
+  const SONGS={gym:.12,train:.14,fight:.17}, tracks={}; for(const k in SONGS){tracks[k]=new Audio('songs/'+k+'.ogg'); tracks[k].loop=true; tracks[k].preload='auto';}
   let song=tracks.gym; song.volume=SONGS.gym;
   const env=(t,peak,att,dec)=>{const g=ac.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+att); g.gain.exponentialRampToValueAtTime(.0001,t+att+dec); g.connect(out); return g;};
   const tone=(type,f0,f1,peak,att,dec,delay=0)=>{const t=ac.currentTime+delay,o=ac.createOscillator(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+att+dec); o.connect(env(t,peak,att,dec)); o.start(t); o.stop(t+att+dec+.05);};
@@ -2122,11 +2122,11 @@ const train=(()=>{
     start(){
       if(on||fight.on)return; on=true; saved={...cam}; tpose=false;
       Object.assign(cam,{yaw:-1.82,pitch:.17,dist:innerWidth<innerHeight?34:20});
-      $('train').style.display='block'; $('menu').style.display=$('corner').style.display='none'; begin();
+      $('train').style.display='block'; $('menu').style.display=$('corner').style.display='none'; sfx.music('train'); begin();
     },
     again(){if(done)begin();},
     stop(){
-      if(!on)return; on=false; task=null; bag.atk.set(0,0,0); Object.assign(cam,saved);
+      if(!on)return; on=false; task=null; sfx.music('gym'); bag.atk.set(0,0,0); Object.assign(cam,saved);
       $('train').style.display='none'; $('menu').style.display=$('corner').style.display='';
     },
     update(dt){
