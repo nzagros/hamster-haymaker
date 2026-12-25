@@ -88,7 +88,18 @@
   #tresult{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;padding:12px 40px 18px;display:none;min-width:280px}
   #tresult h2{margin:0;font-size:34px;letter-spacing:3px}
   #grade{font-size:110px;line-height:1.15;color:var(--red)}
-  #err{position:fixed;left:0;bottom:0;right:0;color:#c00;font:12px monospace;white-space:pre-wrap;background:#fff}
+  #loader{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(from 0deg at 50% 50%,#23365a 0 9deg,#1c2c4b 9deg 18deg);transition:opacity .5s,visibility .5s}
+  #loader.done{opacity:0;visibility:hidden}
+  #loader .sign{width:min(440px,86vw);padding:22px 28px 26px;text-align:center;font-family:Oswald,sans-serif;font-weight:700}
+  #loader img{width:128px;height:128px;animation:bob .9s ease-in-out infinite alternate}
+  #loader h1{margin:8px 0 0;font-size:clamp(32px,8vw,46px);line-height:1.15;letter-spacing:2px;color:var(--red);text-shadow:2px 2px 0 var(--ink)}
+  #loader p{margin:4px 0 14px;letter-spacing:4px;font-size:16px}
+  #loader .load{height:20px;border:3px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(45deg,var(--red) 0 14px,var(--gold) 14px 28px);background-size:39.6px 100%;animation:stripes .7s linear infinite}
+  #loader small{display:block;margin-top:10px;font-size:15px;letter-spacing:2px}
+  @keyframes bob{to{transform:translateY(-9px) rotate(4deg)}}
+  @keyframes stripes{to{background-position:39.6px 0}}
+  @media (prefers-reduced-motion:reduce){#loader img,#loader .load{animation:none}}
+  #err{z-index:30;position:fixed;left:0;bottom:0;right:0;color:#c00;font:12px monospace;white-space:pre-wrap;background:#fff}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -96,6 +107,7 @@
 </script>
 </head>
 <body>
+<div id="loader" role="status"><div class="sign"><img src="icons/icon-192.png" alt=""><h1>HAMSTER HAYMAKER</h1><p>GOLDIE VS BRUNO</p><div class="load"></div><small>WARMING UP...</small></div></div>
 
 <div id="corner">
 <div id="cheese" class="sign" title="Wins against Bruno"><svg viewBox="84 24 156 114" aria-hidden="true"><g stroke="#a86f10" stroke-width="7" stroke-linejoin="round"><path fill="#ffe458" d="M92 72 188 30 232 70Z"/><path fill="#ffd21a" d="M92 72 232 70V128L92 132Z"/></g><g fill="#d9940f"><circle cx="124" cy="100" r="13"/><circle cx="175" cy="92" r="9"/><circle cx="205" cy="113" r="11"/><circle cx="160" cy="120" r="7"/><circle cx="180" cy="55" r="8"/></g></svg><span id="wins">0</span></div>
@@ -2071,6 +2083,7 @@ if(TEST){
   else placeCamera(0,true);
   if(Q.has('tx')){camTarget.set(+Q.get('tx'),+Q.get('ty'),0); camera.position.set(Math.sin(cam.yaw)*cam.dist,+Q.get('ty')+cam.dist*cam.pitch,Math.cos(cam.yaw)*cam.dist).add(V(camTarget.x,0,0)); camera.lookAt(camTarget);}
   if(Q.has('nohud'))for(const id of ['infobtn','corner','menu'])document.getElementById(id).style.display='none';
+  $('loader').remove();
   render(); // Headless-Screenshots erfassen WebGL nicht immer: Bild zusätzlich als <img> zeigen
   const img=new Image(); img.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:0'; img.src=renderer.domElement.toDataURL(); renderer.domElement.replaceWith(img);
   if(Q.has('dbg'))document.getElementById('err').textContent+=JSON.stringify({c:camera.position,h:hamster.position,tri:renderer.info.render.triangles,calls:renderer.info.render.calls,v:bodyGeo.attributes.position.count,hp:B.hips.position});
@@ -2081,6 +2094,8 @@ if(TEST){
     const dt=Math.min(.05,Math.max(.001,(now-last)/1000)); last=now;
     if(!document.getElementById('info').open){update(dt); placeCamera(dt);} render();
   });
+  // Ladebild erst ausblenden, wenn Poster und Schrift da sind und zwei Bilder gezeichnet wurden
+  artReady.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),400))));
 }
 </script>
 </body>
