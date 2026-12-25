@@ -60,7 +60,7 @@ I wanted to find out if **Claude Sonnet 5.6** on **Low** and **Medium** effort c
 
 - **Write detailed prompts.** With Low or Medium effort this matters most. Give measurements, colors, materials and reference images.
 - **Say exactly what you wish for.** I explicitly told Sonnet that the hamster needs facial expressions and idle animations: blinking with real eyelids, small eye movements, a sniffing nose, twitching whiskers and ears, visible breathing, looking around, tapping the gloves and a cute grumpy face when punching. The more precisely you describe your wishes, the better the result. Don't be afraid to be ambitious.
-- Sonnet 5.6 is good at **fantasy characters** like this hamster.
+- Sonnet 5.6 is good at **fantasy characters** like this hamster. It is also good at modeling **objects and props**.
 - For **realistic human characters** I would not recommend it.
 
 ## How the game works
