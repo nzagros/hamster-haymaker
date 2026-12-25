@@ -99,53 +99,78 @@
   @keyframes bob{to{transform:translateY(-9px) rotate(4deg)}}
   @keyframes stripes{to{background-position:39.6px 0}}
   @media (prefers-reduced-motion:reduce){#loader img,#loader .load{animation:none}}
-  /* Handy: Tasten auf dem Bildschirm */
+  /* Handy: eigenes Layout, Zustand (Gym, Kampf, Training) steuert die sichtbaren Tasten */
   canvas{touch-action:none}
   #pad,#turn{display:none}
-  body.touch{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+  body.touch{--t:env(safe-area-inset-top);--bo:max(8px,env(safe-area-inset-bottom));--l:max(10px,env(safe-area-inset-left));--r:max(10px,env(safe-area-inset-right));--b:clamp(42px,13vmin,58px);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
   body.touch #pad{display:block}
   #pad{position:fixed;inset:0;z-index:3;pointer-events:none;font-family:Oswald,sans-serif;font-weight:700}
-  #pad button{pointer-events:auto;touch-action:none;width:var(--b);height:var(--b);padding:0;border-radius:50%;border:3px solid var(--ink);background:var(--cream);color:var(--ink);font:inherit;font-size:calc(var(--b)*.25);line-height:1.05;box-shadow:inset 0 0 0 3px var(--gold),0 4px 10px #0007;opacity:.9}
+  #pad button{pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;width:var(--b);height:var(--b);padding:0;border-radius:50%;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font:inherit;font-size:calc(var(--b)*.24);line-height:1.05;box-shadow:inset 0 0 0 2px var(--gold),0 3px 8px #0007;opacity:.9}
   #pad button.hit{background:var(--red);color:var(--cream)}
-  #pad div{--b:clamp(46px,14vmin,70px);position:absolute;bottom:max(10px,env(safe-area-inset-bottom));display:grid;gap:6px}
-  #dpad{left:max(10px,env(safe-area-inset-left));grid-template:repeat(2,var(--b))/repeat(3,var(--b))}
-  #acts{right:max(10px,env(safe-area-inset-right));grid-template:repeat(2,var(--b))/repeat(4,var(--b))}
-  #pad #again,#pad #leave{position:absolute;display:none;--b:52px;font-size:26px;left:50%;bottom:12px}
-  #pad #leave{margin-left:6px} #pad #again{margin-left:-58px;background:var(--red);color:var(--cream)}
-  body:has(#fight[style*="block"]) #leave,body:has(#train[style*="block"]) #leave{display:block}
-  body:has(#fight.over[style*="block"]) #again,body:has(#tresult[style*="block"]) #again{display:block}
-  body.touch #menu{bottom:auto;top:14px;left:12px;right:auto;flex-direction:column;gap:8px}
-  body.touch #menu button{font-size:clamp(17px,5vmin,28px);padding:6px 16px}
-  body.touch #musicbtn,body.touch #infobtn{bottom:calc(2*clamp(46px,14vmin,70px) + 28px)}
-  body.touch #hint{display:none}
-  body.touch #tcmd{bottom:calc(2*clamp(46px,14vmin,70px) + 58px)}
-  body.touch #tkeys{bottom:calc(2*clamp(46px,14vmin,70px) + 30px)}
-  body.touch #tbar{bottom:calc(2*clamp(46px,14vmin,70px) + 16px)}
-  body.touch #getup{bottom:auto;top:38%}
-  body.touch #bubble{bottom:calc(2*clamp(46px,14vmin,70px) + 20px)}
-  body.touch .over #call{bottom:auto;top:30%}
-  body.touch #call small .keys{display:none}
-  @media (max-height:520px){
-    #corner{transform:scale(.65);transform-origin:top right}
-    .side{transform:scale(.68);transform-origin:top left} #s1{transform-origin:top right}
-    #mid{top:4px;bottom:auto;transform:translateX(-50%) scale(.68);transform-origin:top center}
-    #thead{transform:translateX(-50%) scale(.7);transform-origin:top center}
-    #call{font-size:56px} #call small{font-size:16px} #tcmd{font-size:36px} #tkeys kbd{font-size:18px}
-    #tresult{padding:6px 24px 8px;font-size:14px} #tresult h2{font-size:22px} #grade{font-size:52px} #tresult .stars{font-size:16px}
-    #bubble{font-size:16px} dialog dl{font-size:14px}
+  #pad svg{width:42%;height:42%;fill:currentColor}
+  #pad .def svg{width:22%;height:22%;margin-left:2px}
+  #dpad,#acts{position:absolute;bottom:var(--bo);display:grid;gap:6px;grid-auto-rows:var(--b)}
+  #dpad{left:var(--l);grid-template-columns:repeat(3,var(--b));grid-template-areas:'. up .' 'lf dn rt'}
+  #dpad [data-code=KeyW]{grid-area:up} #dpad [data-code=KeyA]{grid-area:lf} #dpad [data-code=KeyS]{grid-area:dn} #dpad [data-code=KeyD]{grid-area:rt}
+  #acts{right:var(--r);grid-template-columns:repeat(4,var(--b))}
+  #acts .def{display:none}
+  #pad #again{position:absolute;display:none;left:50%;bottom:var(--bo);transform:translateX(-50%);width:auto;height:46px;border-radius:12px;padding:0 30px;font-size:20px;letter-spacing:2px;background:var(--red);color:var(--cream);opacity:1}
+  #pad #leave{position:absolute;display:none;left:var(--l);width:40px;height:40px}
+  /* Zustände */
+  body.touch:has(#fight[style*="block"]) #acts .def,body.touch:has(#train[style*="block"]) #acts .def{display:flex}
+  body.touch:has(#fight[style*="block"]) #leave,body.touch:has(#train[style*="block"]) #leave{display:flex}
+  body.touch:has(#fight[style*="block"]) #dpad{grid-template-columns:repeat(2,var(--b));grid-template-areas:'lf rt'}
+  body.touch:has(#fight[style*="block"]) #dpad [data-code=KeyW],body.touch:has(#fight[style*="block"]) #dpad [data-code=KeyS],body.touch:has(#train[style*="block"]) #dpad{display:none}
+  body.touch:has(#fight.over) #dpad,body.touch:has(#fight.over) #acts,body.touch:has(#train[style*="block"] #tresult[style*="block"]) #acts{display:none}
+  body.touch:has(#fight.over[style*="block"]) #again,body.touch:has(#train[style*="block"] #tresult[style*="block"]) #again{display:flex}
+  /* kleine Knöpfe oben links */
+  body.touch #infobtn,body.touch #musicbtn{top:calc(var(--t) + 8px);bottom:auto;right:auto;width:40px;height:40px;font-size:21px}
+  body.touch #infobtn{left:var(--l)} body.touch #musicbtn{left:calc(var(--l) + 46px)}
+  body.touch #leave{top:calc(var(--t) + 56px)}
+  body.touch:has(#fight[style*="block"]) #infobtn,body.touch:has(#fight[style*="block"]) #musicbtn,body.touch:has(#fight[style*="block"]) #leave{top:calc(var(--t) + 108px)}
+  body.touch:has(#fight[style*="block"]) #leave{left:calc(var(--l) + 92px)}
+  /* Gym-Anzeige oben rechts */
+  body.touch #corner{top:calc(var(--t) + 8px);right:var(--r);gap:6px}
+  body.touch #cheese{height:40px;box-sizing:border-box;padding:0 10px;gap:6px;font-size:20px}
+  body.touch #cheese svg{width:28px;height:21px}
+  body.touch #score{font-size:18px;padding:3px 10px 5px;line-height:1.3}
+  body.touch #stats{font-size:11px;gap:0 8px;line-height:1.3} body.touch #stats b{font-size:12px;letter-spacing:1px} body.touch #stats small{font-size:11px}
+  body.touch #menu{left:0;right:0;bottom:var(--bo);gap:8px}
+  body.touch #menu button{font-size:17px;letter-spacing:1px;padding:8px 16px;border-width:2px;border-radius:10px;white-space:nowrap}
+  /* Kampf */
+  body.touch #hint,body.touch #call small .keys{display:none}
+  body.touch .side{top:calc(var(--t) + 6px);left:var(--l);width:min(270px,34vw)} body.touch #s1{left:auto;right:var(--r)}
+  body.touch .face{width:40px;border-width:2px;outline-width:2px}
+  body.touch .name{font-size:19px;border-width:2px;padding:0 10px}
+  body.touch .bar{height:16px;margin-top:4px;border-width:2px}
+  body.touch .bar.thin{height:8px;margin-top:2px}
+  body.touch .row{font-size:12px;padding:0 8px;margin-top:3px} body.touch .row b{font-size:16px} body.touch .row .stars{font-size:16px}
+  body.touch #mid{top:calc(var(--t) + 6px);bottom:auto;min-width:96px;padding:0 10px 2px}
+  body.touch #round{font-size:17px} body.touch #time{font-size:26px} body.touch #downs{display:block;font-size:10px;letter-spacing:0}
+  body.touch #call{top:36%;font-size:clamp(40px,13vmin,72px);-webkit-text-stroke-width:3px} body.touch #call small{font-size:14px}
+  body.touch .over #call{top:30%;bottom:auto}
+  body.touch #getup{top:40%;bottom:auto;font-size:17px;width:min(320px,70vw)}
+  body.touch #bubble,body.touch .over #bubble{bottom:calc(var(--bo) + 2*var(--b) + 16px);font-size:15px;padding:6px 14px;max-width:70vw}
+  /* Training */
+  body.touch #thead{top:calc(var(--t) + 6px);padding:0 16px 3px} body.touch #ttime{font-size:26px} body.touch #tstreak{font-size:12px}
+  body.touch #tbar{bottom:calc(var(--bo) + 2*var(--b) + 14px);height:10px}
+  body.touch #tkeys{bottom:calc(var(--bo) + 2*var(--b) + 30px)} body.touch #tkeys kbd{font-size:17px;padding:0 10px;border-width:2px}
+  body.touch #tcmd{bottom:calc(var(--bo) + 2*var(--b) + 60px);font-size:clamp(30px,10vmin,48px);-webkit-text-stroke-width:3px}
+  body.touch #tresult{top:46%;padding:6px 20px 8px;font-size:14px;min-width:230px} body.touch #tresult h2{font-size:22px} body.touch #grade{font-size:52px} body.touch #tresult .stars{font-size:16px}
+  body.touch dialog{max-height:86vh;padding:14px 18px} body.touch dialog dl{font-size:14px;gap:3px 12px}
+  @media (orientation:landscape){
+    body.touch #tcmd{bottom:36%}
+    body.touch #bubble,body.touch .over #bubble{bottom:calc(var(--bo) + 54px);max-width:44vw}
   }
   @media (orientation:portrait){
-    body.touch #turn{display:block;position:fixed;left:50%;top:58%;transform:translateX(-50%);z-index:2;padding:4px 16px;font:700 15px Oswald,sans-serif;white-space:nowrap;pointer-events:none;opacity:.9}
-    body.touch #acts{grid-template:repeat(4,var(--b))/repeat(2,var(--b))}
-    body.touch .side{width:46vw}
-    body.touch #musicbtn,body.touch #infobtn{bottom:calc(4*clamp(44px,13vw,64px) + 40px)}
-    body.touch #bubble{bottom:36%}
-    #pad div{--b:clamp(44px,13vw,64px)}
-  }
-  @media (orientation:portrait) and (max-width:600px){
-    .face{display:none} #corner{transform:scale(.7);transform-origin:top right}
-    #mid{top:152px;bottom:auto;min-width:110px;transform:translateX(-50%) scale(.75)}
-    body.touch #tcmd{bottom:46%}
+    body.touch{--b:clamp(42px,12.3vw,56px)}
+    body.touch .side{width:calc(50vw - var(--l) - 4px)}
+    body.touch .face{display:none}
+    body.touch #mid{top:calc(var(--t) + 104px)}
+    body.touch:has(#fight[style*="block"]) #infobtn,body.touch:has(#fight[style*="block"]) #musicbtn,body.touch:has(#fight[style*="block"]) #leave{top:calc(var(--t) + 172px)}
+    body.touch #menu{bottom:calc(var(--bo) + 2*var(--b) + 18px)}
+    body.touch #turn{display:block;position:fixed;left:50%;top:calc(var(--t) + 136px);transform:translateX(-50%);z-index:2;padding:2px 12px;font:700 12px Oswald,sans-serif;letter-spacing:1px;white-space:nowrap;pointer-events:none;opacity:.85}
+    body.touch:has(#fight[style*="block"]) #turn,body.touch:has(#train[style*="block"]) #turn{display:none}
   }
   #err{z-index:30;position:fixed;left:0;bottom:0;right:0;color:#c00;font:12px monospace;white-space:pre-wrap;background:#fff}
 </style>
@@ -207,9 +232,9 @@
 </div>
 <div id="turn" class="sign">TURN YOUR PHONE SIDEWAYS</div>
 <div id="pad">
-  <div id="dpad"><span></span><button data-code="KeyW" aria-label="Forward">&#9650;</button><span></span><button data-code="KeyA" aria-label="Left">&#9664;</button><button data-code="KeyS" aria-label="Back">&#9660;</button><button data-code="KeyD" aria-label="Right">&#9654;</button></div>
-  <div id="acts"><button data-code="KeyQ">DODGE<br>&#9664;</button><button data-code="KeyE">DODGE<br>&#9654;</button><button data-code="KeyL">HOOK</button><button data-code="KeyU">UPPER</button><button data-code="KeyC">DUCK</button><button data-code="Space">BLOCK</button><button data-code="KeyJ">JAB L</button><button data-code="KeyK">JAB R</button></div>
-  <button id="again" data-code="Enter" aria-label="Again">&#8635;</button><button id="leave" data-code="Escape" aria-label="Back to the gym">&#10005;</button>
+  <div id="dpad"><button data-code="KeyW" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l9 14H3z"/></svg></button><button data-code="KeyA" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14-9v18z"/></svg></button><button data-code="KeyS" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L3 5h18z"/></svg></button><button data-code="KeyD" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12L5 21V3z"/></svg></button></div>
+  <div id="acts"><button class="def" data-code="KeyQ" aria-label="Dodge left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14-9v18z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14-9v18z"/></svg></button><button class="def" data-code="KeyE" aria-label="Dodge right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12L5 21V3z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12L5 21V3z"/></svg></button><button class="def" data-code="KeyC">DUCK</button><button class="def" data-code="Space">BLOCK</button><button data-code="KeyJ">JAB L</button><button data-code="KeyK">JAB R</button><button data-code="KeyL">HOOK</button><button data-code="KeyU">UPPER</button></div>
+  <button id="again" data-code="Enter">AGAIN</button><button id="leave" data-code="Escape" aria-label="Back to the gym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l7 7 7-7 2 2-7 7 7 7-2 2-7-7-7 7-2-2 7-7-7-7z"/></svg></button>
 </div>
 <div id="err"></div>
 <script>
