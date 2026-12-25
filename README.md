@@ -2,6 +2,8 @@
 
 # 🐹🥊 Hamster Haymaker
 
+![Three.js](https://img.shields.io/badge/Three.js-0.170-000000?logo=threedotjs&logoColor=white) ![Claude Sonnet 5.6](https://img.shields.io/badge/Claude-Sonnet%205.6-d97757)
+
 You are **Goldie**. Life has not been fair to you. You come from the very bottom, and boxing is your way out.
 
 You have trained hard, and now you are about to face **Bruno**, the undefeated champion. With a big heart and plenty of courage, you get ready for the fight of your life. One more session in the gym, then the bell rings. 🥊
@@ -57,6 +59,7 @@ I wanted to find out if **Claude Sonnet 5.6** on **Low** and **Medium** effort c
 ## 💡 What I learned
 
 - **Write detailed prompts.** With Low or Medium effort this matters most. Give measurements, colors, materials and reference images.
+- **Say exactly what you wish for.** I explicitly told Sonnet that the hamster needs facial expressions and idle animations: blinking with real eyelids, small eye movements, a sniffing nose, twitching whiskers and ears, visible breathing, looking around, tapping the gloves and a cute grumpy face when punching. The more precisely you describe your wishes, the better the result.
 - Sonnet 5.6 is good at **fantasy characters** like this hamster.
 - For **realistic human characters** I would not recommend it.
 
