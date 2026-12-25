@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Hamster Haymaker</title>
 <link rel="icon" type="image/png" href="icons/icon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -99,6 +99,54 @@
   @keyframes bob{to{transform:translateY(-9px) rotate(4deg)}}
   @keyframes stripes{to{background-position:39.6px 0}}
   @media (prefers-reduced-motion:reduce){#loader img,#loader .load{animation:none}}
+  /* Handy: Tasten auf dem Bildschirm */
+  canvas{touch-action:none}
+  #pad,#turn{display:none}
+  body.touch{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+  body.touch #pad{display:block}
+  #pad{position:fixed;inset:0;z-index:3;pointer-events:none;font-family:Oswald,sans-serif;font-weight:700}
+  #pad button{pointer-events:auto;touch-action:none;width:var(--b);height:var(--b);padding:0;border-radius:50%;border:3px solid var(--ink);background:var(--cream);color:var(--ink);font:inherit;font-size:calc(var(--b)*.25);line-height:1.05;box-shadow:inset 0 0 0 3px var(--gold),0 4px 10px #0007;opacity:.9}
+  #pad button.hit{background:var(--red);color:var(--cream)}
+  #pad div{--b:clamp(46px,14vmin,70px);position:absolute;bottom:max(10px,env(safe-area-inset-bottom));display:grid;gap:6px}
+  #dpad{left:max(10px,env(safe-area-inset-left));grid-template:repeat(2,var(--b))/repeat(3,var(--b))}
+  #acts{right:max(10px,env(safe-area-inset-right));grid-template:repeat(2,var(--b))/repeat(4,var(--b))}
+  #pad #again,#pad #leave{position:absolute;display:none;--b:52px;font-size:26px;left:50%;bottom:12px}
+  #pad #leave{margin-left:6px} #pad #again{margin-left:-58px;background:var(--red);color:var(--cream)}
+  body:has(#fight[style*="block"]) #leave,body:has(#train[style*="block"]) #leave{display:block}
+  body:has(#fight.over[style*="block"]) #again,body:has(#tresult[style*="block"]) #again{display:block}
+  body.touch #menu{bottom:auto;top:14px;left:12px;right:auto;flex-direction:column;gap:8px}
+  body.touch #menu button{font-size:clamp(17px,5vmin,28px);padding:6px 16px}
+  body.touch #musicbtn,body.touch #infobtn{bottom:calc(2*clamp(46px,14vmin,70px) + 28px)}
+  body.touch #hint{display:none}
+  body.touch #tcmd{bottom:calc(2*clamp(46px,14vmin,70px) + 58px)}
+  body.touch #tkeys{bottom:calc(2*clamp(46px,14vmin,70px) + 30px)}
+  body.touch #tbar{bottom:calc(2*clamp(46px,14vmin,70px) + 16px)}
+  body.touch #getup{bottom:auto;top:38%}
+  body.touch #bubble{bottom:calc(2*clamp(46px,14vmin,70px) + 20px)}
+  body.touch .over #call{bottom:auto;top:30%}
+  body.touch #call small .keys{display:none}
+  @media (max-height:520px){
+    #corner{transform:scale(.65);transform-origin:top right}
+    .side{transform:scale(.68);transform-origin:top left} #s1{transform-origin:top right}
+    #mid{top:4px;bottom:auto;transform:translateX(-50%) scale(.68);transform-origin:top center}
+    #thead{transform:translateX(-50%) scale(.7);transform-origin:top center}
+    #call{font-size:56px} #call small{font-size:16px} #tcmd{font-size:36px} #tkeys kbd{font-size:18px}
+    #tresult{padding:6px 24px 8px;font-size:14px} #tresult h2{font-size:22px} #grade{font-size:52px} #tresult .stars{font-size:16px}
+    #bubble{font-size:16px} dialog dl{font-size:14px}
+  }
+  @media (orientation:portrait){
+    body.touch #turn{display:block;position:fixed;left:50%;top:58%;transform:translateX(-50%);z-index:2;padding:4px 16px;font:700 15px Oswald,sans-serif;white-space:nowrap;pointer-events:none;opacity:.9}
+    body.touch #acts{grid-template:repeat(4,var(--b))/repeat(2,var(--b))}
+    body.touch .side{width:46vw}
+    body.touch #musicbtn,body.touch #infobtn{bottom:calc(4*clamp(44px,13vw,64px) + 40px)}
+    body.touch #bubble{bottom:36%}
+    #pad div{--b:clamp(44px,13vw,64px)}
+  }
+  @media (orientation:portrait) and (max-width:600px){
+    .face{display:none} #corner{transform:scale(.7);transform-origin:top right}
+    #mid{top:152px;bottom:auto;min-width:110px;transform:translateX(-50%) scale(.75)}
+    body.touch #tcmd{bottom:46%}
+  }
   #err{z-index:30;position:fixed;left:0;bottom:0;right:0;color:#c00;font:12px monospace;white-space:pre-wrap;background:#fff}
 </style>
 <script type="importmap">
@@ -133,6 +181,7 @@
     <dt>TRAIN</dt><dd>the bag fights back; your stars make you stronger against Bruno</dd>
     <dt>Drag, wheel</dt><dd>camera (training)</dd>
     <dt>&#9834; button</dt><dd>music on/off</dd>
+    <dt>Phone</dt><dd>use the on-screen buttons, best in landscape</dd>
   </dl>
   <form method="dialog"><button>OK</button></form>
 </dialog>
@@ -155,6 +204,12 @@
   <div id="getup" class="sign">MASH J K L U TO GET UP<div class="bar"><i id="meter"></i></div></div>
   <div id="bubble" class="sign"></div>
   <div id="hint">Esc quit · i controls</div>
+</div>
+<div id="turn" class="sign">TURN YOUR PHONE SIDEWAYS</div>
+<div id="pad">
+  <div id="dpad"><span></span><button data-code="KeyW" aria-label="Forward">&#9650;</button><span></span><button data-code="KeyA" aria-label="Left">&#9664;</button><button data-code="KeyS" aria-label="Back">&#9660;</button><button data-code="KeyD" aria-label="Right">&#9654;</button></div>
+  <div id="acts"><button data-code="KeyQ">DODGE<br>&#9664;</button><button data-code="KeyE">DODGE<br>&#9654;</button><button data-code="KeyL">HOOK</button><button data-code="KeyU">UPPER</button><button data-code="KeyC">DUCK</button><button data-code="Space">BLOCK</button><button data-code="KeyJ">JAB L</button><button data-code="KeyK">JAB R</button></div>
+  <button id="again" data-code="Enter" aria-label="Again">&#8635;</button><button id="leave" data-code="Escape" aria-label="Back to the gym">&#10005;</button>
 </div>
 <div id="err"></div>
 <script>
@@ -187,7 +242,9 @@ document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x2a201b);
 const camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, .1, 200);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+// im Hochformat herauszoomen, damit beide Boxer ins Bild passen
+const fit=()=>{camera.aspect=innerWidth/innerHeight; camera.zoom=Math.max(.5,Math.min(1,camera.aspect/1.2)); camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);};
+addEventListener('resize',fit); fit();
 
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture; scene.environmentIntensity=.38;
 scene.add(new THREE.AmbientLight(0xffffff, .24));
@@ -1280,6 +1337,20 @@ addEventListener('keydown',e=>{
   if(KEYMOVE[e.code])act(KEYMOVE[e.code]);
 });
 addEventListener('keyup',e=>keys[e.code]=false);
+// Handy: Bildschirmtasten lösen dieselben Tastenereignisse aus wie die Tastatur
+const touch=matchMedia('(pointer:coarse)').matches||Q.has('touch');
+if(touch){
+  document.body.classList.add('touch');
+  document.querySelector('#getup').firstChild.textContent='TAP THE PUNCH BUTTONS TO GET UP';
+  addEventListener('touchend',()=>sfx.unlock());
+  for(const b of document.querySelectorAll('#pad button')){
+    const send=type=>{b.classList.toggle('hit',type==='keydown'); dispatchEvent(new KeyboardEvent(type,{code:b.dataset.code}));};
+    b.addEventListener('pointerdown',e=>{e.preventDefault(); send('keydown');});
+    for(const end of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(end,()=>{if(b.classList.contains('hit'))send('keyup');});
+    b.addEventListener('contextmenu',e=>e.preventDefault());
+  }
+}
+const keyName=k=>touch?({SPACE:'BLOCK',C:'DUCK','Q / E':'DODGE',J:'JAB L',K:'JAB R',L:'HOOK',U:'UPPER'}[k]||k):k;
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 let drag=null;
 const el=renderer.domElement;
@@ -1775,7 +1846,7 @@ const fight=(()=>{
     // Sieger wendet sich der Kamera zu
     w.P.target={pos:w.P.pos.clone().add(V(Math.sin(cam.yaw),0,Math.cos(cam.yaw)).multiplyScalar(20))}; l.P.target=null; w.L.mad=0;
     fx.confetti(w.P.pos); fx.dizzy(null);
-    say((champ?'BRUNO WINS':'GOLDIE WINS')+'!<br><small>Enter: rematch · Esc: back to the gym</small>',champ?'#9cc4ee':'#ffd21a',1e9);
+    say((champ?'BRUNO WINS':'GOLDIE WINS')+'!<br><small><span class="keys">Enter: rematch · Esc: back to the gym</span></small>',champ?'#9cc4ee':'#ffd21a',1e9);
     sfx.bell(); sfx.voice(champ?'winBruno':'winGoldie',.3); speak(any(WHO[champ]+'Win'),champ,2.6); hud();
   }
   // Ein Schlag erreicht seinen Trefferzeitpunkt: Reichweite, Richtung und Abwehr prüfen
@@ -1966,7 +2037,7 @@ const train=(()=>{
   const COMBOS=[['jabL','jabR'],['jabL','jabL','jabR'],['jabL','jabR','hook'],['jabR','upper'],['jabL','hook','upper'],['hook','jabR']];
   let on=false, done=false, clock=0, task=null, pause=0, streak=0, best=0, n=null, saved=null, swing=0, flash=0, last='', seen=null, msg=0;
   const pick=a=>a[Math.random()*a.length|0];
-  const show=(text,color,sub=[])=>{$('tcmd').textContent=text; $('tcmd').style.color=color; $('tkeys').innerHTML=sub.map(k=>`<kbd>${k}</kbd>`).join('');};
+  const show=(text,color,sub=[])=>{$('tcmd').textContent=text; $('tcmd').style.color=color; $('tkeys').innerHTML=sub.map(k=>`<kbd>${keyName(k)}</kbd>`).join('');};
   const head=()=>{$('ttime').textContent='0:'+String(Math.ceil(clock)).padStart(2,'0'); $('tstreak').textContent='STREAK '+streak;};
   function next(){
     // je länger die Serie, desto schneller
@@ -2003,7 +2074,7 @@ const train=(()=>{
     const avg=Object.values(got).reduce((a,b)=>a+b,0)/4, g=avg>=4.5?'S':avg>=3.5?'A':avg>=2.5?'B':avg>=1.5?'C':'D';
     for(const k in got)gym[k]=Math.max(gym[k],got[k]); // beste Leistung bleibt
     saveGym();
-    $('tresult').innerHTML=`<h2>TRAINING DONE</h2><div id="grade">${g}</div>`+Object.entries(STATS).map(([k,name])=>`<div>${name} <span class="stars">${stars(got[k])}</span></div>`).join('')+'<div>Enter: again · Esc: back</div>';
+    $('tresult').innerHTML=`<h2>TRAINING DONE</h2><div id="grade">${g}</div>`+Object.entries(STATS).map(([k,name])=>`<div>${name} <span class="stars">${stars(got[k])}</span></div>`).join('')+(touch?'':'<div>Enter: again · Esc: back</div>');
     $('tresult').style.display='block'; show('',''); $('tbar').style.display='none'; done=true; task=null; bag.atk.set(0,0,0); sfx.bell(); sfx.voice('traindone',.5);
   }
   function begin(){
