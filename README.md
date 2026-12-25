@@ -28,10 +28,12 @@ I wanted to find out if **Claude Sonnet 5.6** on **Low** and **Medium** effort c
 
 ## Who did what
 
+- 💡 **Idea:** Me
 - 🐹 **Hamster model, rigging and animations:** Sonnet 5.6 **Low**
 - 🏟️ **Gym, ring, game logic and everything around it:** mostly Sonnet 5.6 **Medium**
 - 🎨 **Concept art, posters, cover and the detailed prompt:** Nano Banana 3
 - 🎵 **Music:** Treblo AI
+- 🔊 **Sound effects:** Sonnet 5.6, generated live in code with the Web Audio API
 - 🗣️ **Voices:** Microsoft neural voices through [edge-tts](https://github.com/rany2/edge-tts), pitched and filtered with ffmpeg (Christopher is the announcer, Ana is Goldie, Eric is Bruno). See [make_voices.py](voices/make_voices.py).
 
 ## My workflow
