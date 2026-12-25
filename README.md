@@ -6,7 +6,7 @@ A small 3D boxing game in the browser. You are **Goldie**, a chubby hamster. **B
 
 ## ▶️ [Play it now](https://nzagros.github.io/hamster-haymaker/)
 
-Desktop browser with keyboard and mouse. Turn your sound on. Have fun! 🧀
+Works with keyboard and mouse, or with touch buttons on a phone (best in landscape). Turn your sound on. Have fun! 🧀
 
 ![The gym](docs/screenshot.jpg)
 
