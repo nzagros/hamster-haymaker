@@ -14,6 +14,8 @@ You have trained hard, and now you are about to face **Bruno**, the undefeated c
 
 Works with keyboard and mouse, or with touch buttons on a phone (best in landscape). Turn your sound on. Have fun! 🧀
 
+![Goldie fights Bruno and knocks him down](docs/fight.gif)
+
 ![The gym](docs/screenshot.jpg)
 
 ## Why this exists
