@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Hamster Haymaker</title>
+<link rel="preload" as="image" href="loading/wide.webp" media="(orientation:landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="loading/tall.webp" media="(orientation:portrait)" fetchpriority="high">
 <link rel="icon" type="image/png" href="icons/icon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="application-name" content="Hamster Haymaker">
@@ -91,8 +93,8 @@
   #tresult{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;padding:12px 40px 18px;display:none;min-width:280px}
   #tresult h2{margin:0;font-size:34px;letter-spacing:3px}
   #grade{font-size:110px;line-height:1.15;color:var(--red)}
-  #loader{position:fixed;inset:0;z-index:40;background:#22304a url(loading/wide.jpg) center/cover;transition:opacity .6s,visibility .6s}
-  @media (orientation:portrait){#loader{background-image:url(loading/tall.jpg)}}
+  #loader{position:fixed;inset:0;z-index:40;background:#22304a url(loading/wide.webp) center/cover;transition:opacity .6s,visibility .6s}
+  @media (orientation:portrait){#loader{background-image:url(loading/tall.webp)}}
   #loader.done{opacity:0;visibility:hidden}
   #loader .foot{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 3vh);width:min(360px,70vw);text-align:center;font-family:Oswald,sans-serif;font-weight:700;color:#fdf1d6}
   @media (orientation:portrait){#loader .foot{bottom:calc(env(safe-area-inset-bottom) + 14vh)}}
