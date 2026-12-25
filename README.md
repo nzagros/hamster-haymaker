@@ -2,7 +2,11 @@
 
 # 🐹🥊 Hamster Haymaker
 
-A small 3D boxing game in the browser. You are **Goldie**, a chubby hamster. **Bruno** is waiting in the ring.
+You are **Goldie**. Life has not been fair to you. You come from the very bottom, and boxing is your way out.
+
+You have trained hard, and now you are about to face **Bruno**, the undefeated champion. With a big heart and plenty of courage, you get ready for the fight of your life. One more session in the gym, then the bell rings. 🥊
+
+*A small 3D boxing game that runs in your browser.*
 
 ## ▶️ [Play it now](https://nzagros.github.io/hamster-haymaker/)
 
