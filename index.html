@@ -91,17 +91,17 @@
   #tresult{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;padding:12px 40px 18px;display:none;min-width:280px}
   #tresult h2{margin:0;font-size:34px;letter-spacing:3px}
   #grade{font-size:110px;line-height:1.15;color:var(--red)}
-  #loader{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(from 0deg at 50% 50%,#23365a 0 9deg,#1c2c4b 9deg 18deg);transition:opacity .5s,visibility .5s}
+  #loader{position:fixed;inset:0;z-index:40;background:#22304a url(loading/wide.jpg) center/cover;transition:opacity .6s,visibility .6s}
+  @media (orientation:portrait){#loader{background-image:url(loading/tall.jpg)}}
   #loader.done{opacity:0;visibility:hidden}
-  #loader .sign{width:min(440px,86vw);padding:22px 28px 26px;text-align:center;font-family:Oswald,sans-serif;font-weight:700}
-  #loader img{width:128px;height:128px;animation:bob .9s ease-in-out infinite alternate}
-  #loader h1{margin:8px 0 0;font-size:clamp(32px,8vw,46px);line-height:1.15;letter-spacing:2px;color:var(--red);text-shadow:2px 2px 0 var(--ink)}
-  #loader p{margin:4px 0 14px;letter-spacing:4px;font-size:16px}
-  #loader .load{height:20px;border:3px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(45deg,var(--red) 0 14px,var(--gold) 14px 28px);background-size:39.6px 100%;animation:stripes .7s linear infinite}
-  #loader small{display:block;margin-top:10px;font-size:15px;letter-spacing:2px}
+  #loader .foot{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 3vh);width:min(360px,70vw);text-align:center;font-family:Oswald,sans-serif;font-weight:700;color:#fdf1d6}
+  @media (orientation:portrait){#loader .foot{bottom:calc(env(safe-area-inset-bottom) + 14vh)}}
+  #loader .load{height:14px;border:3px solid #fdf1d6;border-radius:10px;box-shadow:0 3px 0 var(--ink),0 0 18px #0008;background:repeating-linear-gradient(45deg,var(--red) 0 14px,var(--gold) 14px 28px);background-size:39.6px 100%;animation:stripes .7s linear infinite}
+  #loader small{display:block;margin-top:8px;font-size:15px;letter-spacing:5px;text-shadow:0 2px 4px #000}
+  @media (max-height:500px){#loader .foot{bottom:calc(env(safe-area-inset-bottom) + 6px)}#loader small{margin-top:4px;font-size:12px}}
+  @media (prefers-reduced-motion:reduce){#loader .load{animation:none}}
   @keyframes bob{to{transform:translateY(-9px) rotate(4deg)}}
   @keyframes stripes{to{background-position:39.6px 0}}
-  @media (prefers-reduced-motion:reduce){#loader img,#loader .load{animation:none}}
   /* Handy: eigenes Layout, Zustand (Gym, Kampf, Training) steuert die sichtbaren Tasten */
   canvas{touch-action:none}
   #pad,#turn{display:none}
@@ -186,7 +186,7 @@
 </script>
 </head>
 <body>
-<div id="loader" role="status"><div class="sign"><img src="icons/icon-192.png" alt=""><h1>HAMSTER HAYMAKER</h1><p>GOLDIE VS BRUNO</p><div class="load"></div><small>WARMING UP...</small></div></div>
+<div id="loader" role="status" aria-label="Hamster Haymaker is loading"><div class="foot"><div class="load"></div><small>WARMING UP...</small></div></div>
 
 <div id="corner">
 <div id="cheese" class="sign" title="Wins against Bruno"><svg viewBox="84 24 156 114" aria-hidden="true"><g stroke="#a86f10" stroke-width="7" stroke-linejoin="round"><path fill="#ffe458" d="M92 72 188 30 232 70Z"/><path fill="#ffd21a" d="M92 72 232 70V128L92 132Z"/></g><g fill="#d9940f"><circle cx="124" cy="100" r="13"/><circle cx="175" cy="92" r="9"/><circle cx="205" cy="113" r="11"/><circle cx="160" cy="120" r="7"/><circle cx="180" cy="55" r="8"/></g></svg><span id="wins">0</span></div>
@@ -2199,7 +2199,7 @@ if(TEST){
     if(!document.getElementById('info').open){update(dt); placeCamera(dt);} render();
   });
   // Ladebild erst ausblenden, wenn Poster und Schrift da sind und zwei Bilder gezeichnet wurden
-  artReady.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),400))));
+  artReady.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),1400))));
 }
 </script>
 </body>
