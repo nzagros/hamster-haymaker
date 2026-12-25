@@ -2076,16 +2076,16 @@ const train=(()=>{
   const head=()=>{$('ttime').textContent='0:'+String(Math.ceil(clock)).padStart(2,'0'); $('tstreak').textContent='STREAK '+streak;};
   function next(){
     // je länger die Serie, desto schneller
-    const fast=Math.max(.6,1-streak*.025);
+    const fast=Math.max(.75,1-streak*.015);
     const kind=pick(['hit','hit','block','duck','dodge'].filter(k=>k!==last||k==='hit')); last=kind;
-    if(kind==='hit'){const c=pick(COMBOS); task={kind,combo:c,i:0,t:0,dur:(1+.65*c.length)*fast}; show('HIT!','#ff9a4a',c.map(m=>PUNCH[m]));}
-    else {task={kind,t:0,dur:1.1*fast,side:Math.random()<.5?-1:1,hit:false}; show(DEF[kind].call,DEF[kind].color,DEF[kind].keys); sfx.tick();}
+    if(kind==='hit'){const c=pick(COMBOS); task={kind,combo:c,i:0,t:0,dur:(1.6+.85*c.length)*fast}; show('HIT!','#ff9a4a',c.map(m=>PUNCH[m]));}
+    else {task={kind,t:0,dur:1.7*fast,side:Math.random()<.5?-1:1,hit:false}; show(DEF[kind].call,DEF[kind].color,DEF[kind].keys); sfx.tick();}
     sfx.voice('cmd_'+kind); $('tbar').style.display='block'; msg=1e9;
   }
   function good(stat,amount,text){
-    n[stat]+=amount; streak++; best=Math.max(best,streak); show(text,'#f4e8cc'); finish(.45);
+    n[stat]+=amount; streak++; best=Math.max(best,streak); show(text,'#f4e8cc'); finish(.65);
   }
-  function miss(text){streak=0; show(text,'#ff5a3a'); finish(.8);}
+  function miss(text){streak=0; show(text,'#ff5a3a'); finish(1);}
   function finish(p){task=null; pause=p; msg=p; $('tbar').style.display='none'; head();}
   // Sack holt aus, schwingt heran und zurück
   function attack(dt){
@@ -2095,16 +2095,18 @@ const train=(()=>{
     const angle=task.kind==='dodge'?task.side*.75*(1-sm(hit-.22,hit,k)):0; // kommt schräg von der Seite
     swing=reach*power;
     bag.atk.set(Math.sin(angle)*swing, task.kind==='duck'?1.25*sm(0,hit-.22,k):0, -Math.cos(angle)*swing);
+    // Ducken und Ausweichen zählen schon etwas vor dem Einschlag, nicht nur im Trefferbild
+    const m=P.punch, u=m?m.t/m.dur:0;
+    if(k>.42&&m&&u>.08&&u<.9&&(task.kind==='duck'?m.type==='duck':task.kind==='dodge'&&(m.type==='dodgeP'||m.type==='dodgeN')))task.safe=true;
     if(!task.hit&&k>=hit){
-      task.hit=true; const m=P.punch, u=m?m.t/m.dur:0, moving=m&&u>.08&&u<.9;
+      task.hit=true;
       if(task.kind==='block'&&P.guard>.5){sfx.hit(1.2); fx.shake=.2; good('guard',1,'BLOCKED!');}
-      else if(task.kind==='duck'&&moving&&m.type==='duck') good('reflex',1,'NICE!');
-      else if(task.kind==='dodge'&&moving&&(m.type==='dodgeP'||m.type==='dodgeN')) good('reflex',1,'NICE!');
+      else if(task.safe) good('reflex',1,'NICE!');
       else { sfx.thud(); sfx.voice('goldiePain'+(1+(Math.random()*3|0)),.05); P.hurt=1.4; P.hurtSide=task.side; P.punch=P.queue=null; fx.shake=.45; flash=1; miss('OUCH!'); }
     }
   }
   function grade(){
-    const got={power:n.power/24, stamina:best/15, guard:n.guard/5, reflex:n.reflex/9};
+    const got={power:n.power/20, stamina:best/12, guard:n.guard/4, reflex:n.reflex/7};
     for(const k in got)got[k]=Math.min(5,Math.round(got[k]*5));
     const avg=Object.values(got).reduce((a,b)=>a+b,0)/4, g=avg>=4.5?'S':avg>=3.5?'A':avg>=2.5?'B':avg>=1.5?'C':'D';
     for(const k in got)gym[k]=Math.max(gym[k],got[k]); // beste Leistung bleibt
